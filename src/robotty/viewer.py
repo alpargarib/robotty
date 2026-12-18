@@ -24,6 +24,18 @@ HELP = (
 VIEW_HELP = "q close  drag/arrows turn  +/- zoom  space pause  c collision shapes"
 
 
+def main_body(model):
+    """The loose body the camera should follow, if one makes up most of what can move.
+
+    A walking robot is followed. A ball next to a robot hand, or one box out of many, is not.
+    """
+    free = model.jnt_bodyid[model.jnt_type == mujoco.mjtJoint.mjJNT_FREE]
+    if not len(free):
+        return None
+    heaviest = int(free[model.body_subtreemass[free].argmax()])
+    return heaviest if model.body_subtreemass[heaviest] > 0.5 * model.body_subtreemass[0] else None
+
+
 class Display:
     """Draws the scene and status lines, and turns the camera on input."""
 
@@ -41,11 +53,9 @@ class Display:
         self._last_mouse = None
         self._lines = None
         self._size = None
-        # Follow the first body that can move freely.
-        free = np.flatnonzero(model.jnt_type == mujoco.mjtJoint.mjJNT_FREE)
-        self._follow = int(model.jnt_bodyid[free[0]]) if len(free) else None
+        self._follow = main_body(model)
         if self._follow is not None:
-            self._offset = self.camera.lookat - data.subtree_com[self._follow]
+            self._seen = data.subtree_com[self._follow].copy()
         if not self.renderer.is_plane.any():
             low, high = robot_bounds(model, data)
             self.renderer.floor_height = float(low[2] - 0.001 * np.linalg.norm(high - low))
@@ -90,8 +100,9 @@ class Display:
         if cols < 20 or rows < 6:
             return
         if self._follow is not None:
-            goal = data.subtree_com[self._follow] + self._offset
-            self.camera.lookat += (goal - self.camera.lookat) * 0.25
+            step = (data.subtree_com[self._follow] - self._seen) * 0.25
+            self._seen += step
+            self.camera.lookat += step
         image = self._picture(data, cols, (rows - 2) * 2)
         text = self.encoder.encode(image)
         lines = (status[:cols].ljust(cols), help_line[:cols].ljust(cols))

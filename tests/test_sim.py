@@ -4,6 +4,7 @@ import pytest
 
 from robotty import builtin
 from robotty.sim import SWEEP_SECONDS, Simulation
+from robotty.viewer import main_body
 
 ARM = """<mujoco><worldbody><body><joint name="a" axis="0 1 0" range="-90 90" limited="true"/>
 <geom type="capsule" fromto="0 0 0 .5 0 0" size=".03" mass="1"/></body></worldbody>{motor}</mujoco>"""
@@ -88,3 +89,14 @@ def test_model_with_no_joints_and_site_motor():
     sim = Simulation(mujoco.MjModel.from_xml_string(drone))
     simulate(sim, 0.2)
     assert len(sim.torque) == len(sim.servos) == 0
+
+
+def test_camera_follows_a_robot_but_not_one_object_of_many():
+    assert main_body(builtin.model()) == 1
+    ball = '<body pos="{} 0 1"><freejoint/><geom size=".1" mass="{}"/></body>'
+    world = "<mujoco><worldbody>{}</worldbody></mujoco>"
+    robot_and_ball = world.format(ball.format(0, 1) + ball.format(1, 9))
+    assert main_body(mujoco.MjModel.from_xml_string(robot_and_ball)) == 2
+    many = world.format("".join(ball.format(i, 1) for i in range(5)))
+    assert main_body(mujoco.MjModel.from_xml_string(many)) is None
+    assert main_body(mujoco.MjModel.from_xml_string(ARM.format(motor=""))) is None
