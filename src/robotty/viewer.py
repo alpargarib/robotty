@@ -17,8 +17,11 @@ from .screen import ASCII, Encoder, Terminal, detect_color
 from .sim import Simulation
 
 SYNC_ON, SYNC_OFF = "\x1b[?2026h", "\x1b[?2026l"
-HELP = "drag/arrows turn  +/- zoom  space pause  p push  r reset  [ ] joint  < > move  w sweep  c collision  q quit"
-VIEW_HELP = "drag/arrows turn  +/- zoom  space pause  c collision  q close"
+HELP = (
+    "q quit  drag/arrows turn  +/- zoom  p push  space pause  r reset  "
+    "w sweep joints  [ ] pick joint  < > move it  c collision shapes"
+)
+VIEW_HELP = "q close  drag/arrows turn  +/- zoom  space pause  c collision shapes"
 
 
 class Display:

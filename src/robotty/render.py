@@ -119,7 +119,8 @@ class Renderer:
 
         base = np.empty((len(g), 3))
         body = ~floor
-        base[body] = self.colors[g[body]] ** 1.5
+        # Lift blacks a little, or dark robots vanish into their own shadow.
+        base[body] = 0.035 + 0.965 * self.colors[g[body]] ** 1.5
         if self.highlight is not None:
             chosen = body.copy()
             chosen[body] = self.model.geom_bodyid[g[body]] == self.highlight
@@ -138,7 +139,7 @@ class Renderer:
         rim = (1 - facing) ** 3 * body * 0.10
         shaded = base * light[:, None] + (shine + rim)[:, None]
         # Let the floor melt into the background so there is no hard horizon.
-        mist = np.where(floor, np.clip((d / camera.distance - 1.2) / 4.5, 0, 1), 0)[:, None]
+        mist = np.where(floor, np.clip((d / camera.distance - 1.1) / 2.8, 0, 1), 0)[:, None]
         color[hit] = shaded * (1 - mist) + sky[hit] * mist
         return color
 
