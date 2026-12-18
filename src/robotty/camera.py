@@ -19,7 +19,7 @@ class Camera:
         """Frame every body of the robot, ignoring floors and other planes."""
         low, high = robot_bounds(model, data)
         size = float(np.linalg.norm(high - low))
-        return cls(lookat=(low + high) / 2, distance=max(size, 0.02) * 1.45)
+        return cls(lookat=(low + high) / 2, distance=max(size, 0.02) * 1.25)
 
     def axes(self):
         az, el = np.radians(self.azimuth), np.radians(self.elevation)

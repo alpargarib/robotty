@@ -1,0 +1,106 @@
+<!-- The built-in robot: made only of simple shapes, so it needs no download. -->
+<mujoco model="robotty">
+  <compiler autolimits="true"/>
+  <option timestep="0.004" integrator="implicitfast"/>
+  <default>
+    <geom density="350" friction="1.1"/>
+    <joint damping="0.6" armature="0.01"/>
+    <position kp="55" kv="1.5" forcerange="-28 28"/>
+    <default class="hip"><joint axis="1 0 0" range="-40 40"/></default>
+    <default class="thigh"><joint axis="0 1 0" range="-80 80"/></default>
+    <default class="knee"><joint axis="0 1 0" range="-140 -15"/></default>
+    <default class="orange"><geom rgba="1 0.48 0.10 1"/></default>
+    <default class="dark"><geom rgba="0.20 0.22 0.27 1"/></default>
+    <default class="white"><geom rgba="0.93 0.94 0.95 1"/></default>
+    <default class="glow"><geom rgba="0.25 0.95 0.95 1" density="1" contype="0" conaffinity="0"/></default>
+  </default>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 .05"/>
+    <body name="body" pos="0 0 .36">
+      <freejoint name="root"/>
+      <geom class="orange" type="capsule" fromto="-.15 .035 .01 .15 .035 .01" size=".075"/>
+      <geom class="orange" type="capsule" fromto="-.15 -.035 .01 .15 -.035 .01" size=".075"/>
+      <geom class="dark" type="box" size=".13 .055 .02" pos="-.02 0 .085"/>
+      <geom class="white" type="box" size=".03 .112 .03" pos="0 0 .02"/>
+      <geom class="dark" type="capsule" fromto="-.22 0 .05 -.31 0 .15" size=".012"/>
+      <geom class="glow" type="sphere" size=".022" pos="-.315 0 .155"/>
+      <body name="head" pos=".23 0 .10">
+        <geom class="white" type="ellipsoid" size=".085 .085 .07"/>
+        <geom class="dark" type="ellipsoid" size=".05 .066 .042" pos=".045 0 .004"/>
+        <geom class="glow" type="sphere" size=".017" pos=".086 .028 .01"/>
+        <geom class="glow" type="sphere" size=".017" pos=".086 -.028 .01"/>
+        <geom class="dark" type="capsule" fromto="-.02 .05 .05 -.03 .062 .115" size=".009"/>
+        <geom class="dark" type="capsule" fromto="-.02 -.05 .05 -.03 -.062 .115" size=".009"/>
+        <geom class="glow" type="sphere" size=".014" pos="-.03 .062 .12"/>
+        <geom class="glow" type="sphere" size=".014" pos="-.03 -.062 .12"/>
+      </body>
+      <body name="FL_hip" pos="0.17 0.1 0">
+        <joint name="FL_hip" class="hip"/>
+        <geom class="dark" type="cylinder" size=".042 .03" zaxis="0 1 0" pos="0 0.015 0"/>
+        <body name="FL_thigh" pos="0 0.045 0">
+          <joint name="FL_thigh" class="thigh"/>
+          <geom class="white" type="capsule" fromto="0 0 0 0 0 -.17" size=".028"/>
+          <body name="FL_shin" pos="0 0 -.18">
+            <joint name="FL_knee" class="knee"/>
+            <geom class="dark" type="capsule" fromto="0 0 0 0 0 -.16" size=".017"/>
+            <geom class="orange" type="sphere" size=".027" pos="0 0 -.18"/>
+          </body>
+        </body>
+      </body>
+      <body name="FR_hip" pos="0.17 -0.1 0">
+        <joint name="FR_hip" class="hip"/>
+        <geom class="dark" type="cylinder" size=".042 .03" zaxis="0 1 0" pos="0 -0.015 0"/>
+        <body name="FR_thigh" pos="0 -0.045 0">
+          <joint name="FR_thigh" class="thigh"/>
+          <geom class="white" type="capsule" fromto="0 0 0 0 0 -.17" size=".028"/>
+          <body name="FR_shin" pos="0 0 -.18">
+            <joint name="FR_knee" class="knee"/>
+            <geom class="dark" type="capsule" fromto="0 0 0 0 0 -.16" size=".017"/>
+            <geom class="orange" type="sphere" size=".027" pos="0 0 -.18"/>
+          </body>
+        </body>
+      </body>
+      <body name="RL_hip" pos="-0.17 0.1 0">
+        <joint name="RL_hip" class="hip"/>
+        <geom class="dark" type="cylinder" size=".042 .03" zaxis="0 1 0" pos="0 0.015 0"/>
+        <body name="RL_thigh" pos="0 0.045 0">
+          <joint name="RL_thigh" class="thigh"/>
+          <geom class="white" type="capsule" fromto="0 0 0 0 0 -.17" size=".028"/>
+          <body name="RL_shin" pos="0 0 -.18">
+            <joint name="RL_knee" class="knee"/>
+            <geom class="dark" type="capsule" fromto="0 0 0 0 0 -.16" size=".017"/>
+            <geom class="orange" type="sphere" size=".027" pos="0 0 -.18"/>
+          </body>
+        </body>
+      </body>
+      <body name="RR_hip" pos="-0.17 -0.1 0">
+        <joint name="RR_hip" class="hip"/>
+        <geom class="dark" type="cylinder" size=".042 .03" zaxis="0 1 0" pos="0 -0.015 0"/>
+        <body name="RR_thigh" pos="0 -0.045 0">
+          <joint name="RR_thigh" class="thigh"/>
+          <geom class="white" type="capsule" fromto="0 0 0 0 0 -.17" size=".028"/>
+          <body name="RR_shin" pos="0 0 -.18">
+            <joint name="RR_knee" class="knee"/>
+            <geom class="dark" type="capsule" fromto="0 0 0 0 0 -.16" size=".017"/>
+            <geom class="orange" type="sphere" size=".027" pos="0 0 -.18"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="FL_hip" joint="FL_hip"/>
+    <position name="FL_thigh" joint="FL_thigh"/>
+    <position name="FL_knee" joint="FL_knee"/>
+    <position name="FR_hip" joint="FR_hip"/>
+    <position name="FR_thigh" joint="FR_thigh"/>
+    <position name="FR_knee" joint="FR_knee"/>
+    <position name="RL_hip" joint="RL_hip"/>
+    <position name="RL_thigh" joint="RL_thigh"/>
+    <position name="RL_knee" joint="RL_knee"/>
+    <position name="RR_hip" joint="RR_hip"/>
+    <position name="RR_thigh" joint="RR_thigh"/>
+    <position name="RR_knee" joint="RR_knee"/>
+  </actuator>
+  <keyframe><key name="home"/></keyframe>
+</mujoco>

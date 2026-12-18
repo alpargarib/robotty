@@ -60,7 +60,7 @@ class Encoder:
             changed = self._changed(cells, 0)
         elif self.mode == ASCII:
             light = cells.mean(axis=(2, 3)) / 255
-            cells = np.clip(light * 1.25 * (len(RAMP) - 1), 0, len(RAMP) - 1).astype(np.int32)
+            cells = np.clip((light - 0.22) * 1.5 * (len(RAMP) - 1), 0, len(RAMP) - 1).astype(np.int32)
             cells = cells[..., None, None]
             changed = self._changed(cells, 0)
         else:
