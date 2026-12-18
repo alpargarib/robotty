@@ -182,6 +182,8 @@ class Terminal:
         # Ctrl+Z would leave the shell inside the full screen view, so turn it off.
         mode = termios.tcgetattr(fd)
         mode[6][termios.VSUSP] = b"\x00"
+        # Ctrl+C normally drops text that is still waiting, which can cut a code in half.
+        mode[3] |= termios.NOFLSH
         termios.tcsetattr(fd, termios.TCSANOW, mode)
         self.write(ENTER)
         return self
